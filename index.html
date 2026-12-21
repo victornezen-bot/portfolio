@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -89,6 +90,28 @@ footer { text-align: center; color: var(--muted); font-size: 0.85rem; padding: 2
 .hero-text { flex: 1 1 360px; }
 .profile-photo { width: 180px; height: 180px; border-radius: 50%; object-fit: cover; border: 3px solid var(--accent); flex-shrink: 0; }
 @media (max-width: 560px) { .profile-photo { width: 140px; height: 140px; } }
+.typing { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; color: var(--accent); font-size: 1.05rem; margin-top: 0.9rem; min-height: 1.6em; }
+.typing::after { content: "|"; margin-left: 2px; animation: blink 1s steps(2, start) infinite; }
+@keyframes blink { to { visibility: hidden; } }
+@media (prefers-reduced-motion: reduce) { .typing::after { animation: none; } }
+.skill-group { margin-bottom: 1.5rem; }
+.skill-group h3 { font-size: 1rem; margin-bottom: 0.7rem; color: var(--muted); font-weight: 600; }
+.tag-list { display: flex; flex-wrap: wrap; gap: 0.6rem; }
+.tag-list span {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  padding: 0.4rem 0.9rem;
+  border-radius: 999px;
+  font-size: 0.92rem;
+  transition: border-color 0.2s, color 0.2s, transform 0.2s;
+}
+.tag-list span:hover { border-color: var(--accent); color: var(--accent); transform: translateY(-2px); }
+.js .reveal { opacity: 0; transform: translateY(24px); transition: opacity 0.7s ease, transform 0.7s ease; }
+.js .reveal.visible { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce) {
+  .js .reveal { opacity: 1; transform: none; transition: none; }
+  .tag-list span { transition: none; }
+}
 </style>
 </head>
 <body>
@@ -99,6 +122,7 @@ footer { text-align: center; color: var(--muted); font-size: 0.85rem; padding: 2
     <p class="eyebrow">Aspiring Software Engineer · Prompt Engineer</p>
     <h1>Hi, I'm Joshua Victor Nezen.</h1>
     <p class="lead">I design, test, and refine prompts that help AI models give clear, reliable, and useful results for real people and products.</p>
+    <p class="typing" id="typing" aria-live="polite"></p>
     <nav>
       <a href="#about">About</a>
       <a href="#skills">Skills</a>
@@ -111,7 +135,7 @@ footer { text-align: center; color: var(--muted); font-size: 0.85rem; padding: 2
 </header>
 
 <main>
-  <section id="about">
+  <section id="about" class="reveal">
     <div class="wrap">
       <h2>About</h2>
       <p>I'm an aspiring software engineer and entrepreneur with hands-on experience in Java, SQL, manual testing, and Microsoft Excel. I also design prompts for AI models, turning vague goals into structured instructions and testing outputs for quality.</p>
@@ -119,41 +143,50 @@ footer { text-align: center; color: var(--muted); font-size: 0.85rem; padding: 2
     </div>
   </section>
 
-  <section id="skills">
+  <section id="skills" class="reveal">
     <div class="wrap">
       <h2>Skills</h2>
-      <ul class="skills">
-        <li>Java</li>
-        <li>SQL</li>
-        <li>Manual Testing</li>
-        <li>Microsoft Excel</li>
-        <li>Prompt Engineering</li>
-        <li>Software Engineering</li>
-        <li>Entrepreneurship</li>
-      </ul>
+      <div class="skill-group">
+        <h3>Prompt Engineering</h3>
+        <div class="tag-list">
+          <span>Prompt design</span><span>System prompts</span><span>Few-shot examples</span><span>Output formatting</span><span>Evaluation and testing</span>
+        </div>
+      </div>
+      <div class="skill-group">
+        <h3>Software Development</h3>
+        <div class="tag-list">
+          <span>Java</span><span>SQL</span><span>Software Engineering</span><span>AI Test Case Generation</span>
+        </div>
+      </div>
+      <div class="skill-group">
+        <h3>Testing and Tools</h3>
+        <div class="tag-list">
+          <span>Manual Testing</span><span>Microsoft Excel</span><span>Entrepreneurship</span>
+        </div>
+      </div>
     </div>
   </section>
 
-  <section id="projects">
+  <section id="projects" class="reveal">
     <div class="wrap">
       <h2>Selected Projects</h2>
       <div class="grid">
-        <article class="card">
+        <article class="card reveal">
           <h3>AI Test Case Generator</h3>
           <p>An AI-powered tool that generates test cases from requirements, helping speed up manual testing workflows.</p>
           <span class="tag">AI · Testing</span>
         </article>
-        <article class="card">
+        <article class="card reveal">
           <h3>Inventory & Demand Forecasting System</h3>
           <p>A system that tracks stock levels and forecasts demand to help reduce shortages and overstocking.</p>
           <span class="tag">Forecasting · Inventory</span>
         </article>
-        <article class="card">
+        <article class="card reveal">
           <h3>SpeakSmart AI</h3>
           <p>An English communication assistant that helps users practice and improve their spoken and written English.</p>
           <span class="tag">AI · Education</span>
         </article>
-        <article class="card">
+        <article class="card reveal">
           <h3>QueueLess</h3>
           <p>A smart queue and token management system that lets people join a queue remotely and skip the wait.</p>
           <span class="tag">Systems · Queue management</span>
@@ -162,7 +195,7 @@ footer { text-align: center; color: var(--muted); font-size: 0.85rem; padding: 2
     </div>
   </section>
 
-  <section id="contact">
+  <section id="contact" class="reveal">
     <div class="wrap">
       <h2>Contact</h2>
       <ul class="contact-list">
@@ -176,5 +209,53 @@ footer { text-align: center; color: var(--muted); font-size: 0.85rem; padding: 2
   <p>&copy; 2026 Joshua Victor Nezen. All rights reserved.</p>
 </footer>
 
+<script>
+(function () {
+  var phrases = [
+    "Turning vague ideas into prompts that work.",
+    "Testing AI outputs so they stay reliable.",
+    "Building tools that solve real problems."
+  ];
+  var el = document.getElementById("typing");
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    el.textContent = phrases[0];
+    return;
+  }
+  var p = 0, c = 0, deleting = false;
+  function tick() {
+    var word = phrases[p];
+    if (!deleting) {
+      c++;
+      el.textContent = word.slice(0, c);
+      if (c === word.length) { deleting = true; return setTimeout(tick, 1800); }
+      return setTimeout(tick, 60);
+    }
+    c--;
+    el.textContent = word.slice(0, c);
+    if (c === 0) { deleting = false; p = (p + 1) % phrases.length; return setTimeout(tick, 400); }
+    setTimeout(tick, 30);
+  }
+  tick();
+})();
+</script>
+<script>
+(function () {
+  document.documentElement.classList.add("js");
+  var items = document.querySelectorAll(".reveal");
+  if (!("IntersectionObserver" in window) || window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    items.forEach(function (el) { el.classList.add("visible"); });
+    return;
+  }
+  var obs = new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) {
+      if (e.isIntersecting) { e.target.classList.add("visible"); obs.unobserve(e.target); }
+    });
+  }, { threshold: 0.12 });
+  items.forEach(function (el, i) {
+    el.style.transitionDelay = (el.classList.contains("card") ? (i % 3) * 0.1 : 0) + "s";
+    obs.observe(el);
+  });
+})();
+</script>
 </body>
 </html>
